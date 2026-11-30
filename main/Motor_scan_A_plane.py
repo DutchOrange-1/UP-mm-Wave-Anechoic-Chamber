@@ -43,7 +43,7 @@ def move_elevation_to_x(desired_pos_deg, elev_com=12, elev_angle_step_res=(1/(0.
     # ADD PID CODE !
 
 
-def move_azimuth_to_x(desired_pos_deg, azimuth_com=11, azimuth_angle_step_res=(1/(0.01))):
+def move_azimuth_to_x(desired_pos_deg, azimuth_com=13, azimuth_angle_step_res=(1/(0.01))):
     """Moves to a position, in deg. 
         This assumes the azimuth axis has already calibrated. 
         This function, you need to take the sample your self, using take_VNA_sample. 
@@ -87,10 +87,10 @@ def take_VNA_sample(pos, azi_pos, project_name_global, enabled=True):
 
 
 def planer_scan(azimuth_points=3, type='CO', wobble_time_azimuth=0.5, wobble_pol=0.1,
-                main_boom_speed=4, polarization_speed=2000, com1="12", com2="13", project_name_global=""):
+                main_boom_speed=4, polarization_speed=2000, com1="12", com2="13", project_name_global="", enable_VNA=True):
     """_summary_
     Quickest test is the ECO. 
-    Please note that the sampling / data collection code can be found in take_sample(). 
+    Please note that the sampling / data collection code can be found in take_VNA_sample(). 
 
     This code is only for co and cross polarization. For E/H Plane, CO and CROSS. 
     How the code works, is it will put the polarization of the AUT (Antenna Under Test) at 0 deg. Then using the boom arm
@@ -110,6 +110,7 @@ def planer_scan(azimuth_points=3, type='CO', wobble_time_azimuth=0.5, wobble_pol
         wobble_pol (float, optional): _description_. Defaults to 0.01.
         main_boom_speed (int, optional): _description_. Defaults to 4.
         polarization_speed (int, optional): _description_. Defaults to 2000.
+        enable_VNA (bool): Enable / Disable VNA - Cave man mode
     """
 
     # The azimuth has a resolution of 0.01 degrees per step.
@@ -176,7 +177,7 @@ def planer_scan(azimuth_points=3, type='CO', wobble_time_azimuth=0.5, wobble_pol
             elev_axis.command_move(position, 0)
             elev_axis.command_wait_for_stop(100)
             time.sleep(wobble_time_azimuth)
-            take_sample(pos, azi_pos)
+            take_VNA_sample(pos, azi_pos, enabled=enable_VNA)
 
     def elv_mov_down(positions, azi_pos):
         # Rotate the array to go from the other direction.
@@ -190,7 +191,7 @@ def planer_scan(azimuth_points=3, type='CO', wobble_time_azimuth=0.5, wobble_pol
             elev_axis.command_wait_for_stop(100)
             time.sleep(wobble_time_azimuth)
             # -180 deg as its going back down.
-            take_sample((180-pos), azi_pos)
+            take_VNA_sample((180-pos), azi_pos, enabled=enable_VNA)
 
     def mov_azi(pos):
         position = pos * azi_angle_step_res
