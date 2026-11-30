@@ -32,7 +32,11 @@ In Main, run the ``Chamber_ui.py`` - OLD.
 - Simple exporting of all data files as one large ZIP. 
 
 # Motor controls
-Current the motors can be controlled / tested using [XILab](https://files.xisupport.com/Software.en.html). This is the GUI of [libximc](https://doc.xisupport.com/en/8smc5-usb/8SMCn-USB/Programming.html). This should be easily implemented with their [python section](https://doc.xisupport.com/en/8smc5-usb/8SMCn-USB/Programming/Programming_guide/Working_in_Python.html), which is made for the **8SMC5**, but we have the **8SMC4**, the [docs](https://doc.xisupport.com/en/8smc5-usb/8SMCn-USB/Programming/8SMC1-USBhF_software_compatibility.html) do discuss that they should be compatible. Follow the [installation](https://doc.xisupport.com/en/8smc5-usb/8SMCn-USB/Programming/Programming_guide/Working_in_Python.html) of it. 
+Current the motors can be controlled / tested using [XILab](https://files.xisupport.com/Software.en.html). This is the GUI of [libximc](https://doc.xisupport.com/en/8smc5-usb/8SMCn-USB/Programming.html). This should be easily implemented with their [python section](https://doc.xisupport.com/en/8smc5-usb/8SMCn-USB/Programming/Programming_guide/Working_in_Python.html), which is made for the **8SMC5**, but we have the **8SMC4** [-datasheet body-](http://vicon-se.ru/uploads/filemanager/catalog/8smc5/8smc5-usb-b9-2-vs-8smc4-usb-b9-2.pdf), the [docs](https://doc.xisupport.com/en/8smc5-usb/8SMCn-USB/Programming/8SMC1-USBhF_software_compatibility.html) do discuss that they should be compatible. Follow the [installation](https://doc.xisupport.com/en/8smc5-usb/8SMCn-USB/Programming/Programming_guide/Working_in_Python.html) of it. 
+<br>
+[General Product Range, data sheets, and programming manuals](https://www.standa.lt/products/catalog/motorised_positioners?item=525), User Manual page 43 contains the content regarding the DSub Connector. Pg 113 is the analog input content. Note that the HDB-26 (Female) connector must be used for the analog input.
+<br>
+<!-- ![Alt text 1](./docs/images/Dsub_Pinout.png)  -->
 <br>
 
 Example scripts can be found [here](https://doc.xisupport.com/en/8smc5-usb/8SMCn-USB/Programming/XILab_scripts.html). Several examples can be found [here](https://github.com/Standa-Optomechanics/libximc/blob/dev-3.0/examples/test_Python/standardtest/testpython.py). <br>
