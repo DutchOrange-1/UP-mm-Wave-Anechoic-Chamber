@@ -14,6 +14,78 @@ from pycaw.pycaw import AudioUtilities
 progress = 0
 
 
+def move_elevation_to_x(desired_pos_deg, elev_com=12, elev_angle_step_res=(1/(0.060714))):
+    """Moves to a position, in deg. 
+        This assumes the elevation axis has already calibrated. 
+        This function, you need to take the sample your self, using take_VNA_sample.
+        This will only allow for 0-90 degrees.  
+
+    Args:
+        desired_pos_deg (_type_): Position in Degrees
+        com1 (int, optional): Defaults to 12.
+        elev_angle_step_res (tuple, optional): Defaults to (1/(0.060714)) - should not be changed.
+    """
+    # Check the input is valid.
+    if desired_pos_deg > 90 or desired_pos_deg < 0:
+        logging.error("INVALID Position selected")
+        return
+
+    elev = r"xi-com:\\.\COM"+elev_com
+    elev_axis = ximc.Axis(elev)
+
+    # Assuming starting from 0
+    # elev_axis.command_move(0, 0) # Dont need this ?
+
+    position = int(desired_pos_deg * elev_angle_step_res * -1)
+    elev_axis.command_move(position, 0)
+    elev_axis.command_wait_for_stop(100)
+
+    # ADD PID CODE !
+
+
+def move_azimuth_to_x(desired_pos_deg, azimuth_com=11, azimuth_angle_step_res=(1/(0.01))):
+    """Moves to a position, in deg. 
+        This assumes the azimuth axis has already calibrated. 
+        This function, you need to take the sample your self, using take_VNA_sample. 
+
+    Args:
+        desired_pos_deg (_type_): Position in Degrees
+        com1 (int, optional): Defaults to 12.
+        enable_VNA (bool, optional): Defaults to True.
+        elev_angle_step_res (tuple, optional): Defaults to (1/(0.060714)) - should not be changed.
+    """
+    # Check the input is valid.
+    if desired_pos_deg > 270 or desired_pos_deg < 0:
+        logging.error("INVALID Position selected")
+        return
+
+    azimuth = r"xi-com:\\.\COM"+azimuth_com
+    azimuth_axis = ximc.Axis(azimuth)
+
+    # Assuming starting from 0
+    # elev_axis.command_move(0, 0) # Dont need this ?
+
+    position = int(desired_pos_deg * azimuth_angle_step_res * -1)
+    azimuth_axis.command_move(position, 0)
+    azimuth_axis.command_wait_for_stop(100)
+
+
+def take_VNA_sample(pos, azi_pos, project_name_global, enabled=True):
+    if enabled:
+        global progress
+        progress += 1
+        # print("data_points (take sample): " + str(data_points))
+        # logging.info("Progress: "+str(25*progress/data_points) + " %")
+        logging.info("Taking Sample...")
+        file_position = "ELV_" + \
+            str("{:.2f}".format(pos))+"_AZI_"+str("{:.2f}".format(azi_pos))
+        vna_interface.sweep_and_save(
+            project_name=project_name_global,
+            file_name=file_position)
+    else:
+        logging.info("enable_VNA set to False - No sample taken")
+
+
 def planer_scan(azimuth_points=3, type='CO', wobble_time_azimuth=0.5, wobble_pol=0.1,
                 main_boom_speed=4, polarization_speed=2000, com1="12", com2="13", project_name_global=""):
     """_summary_
@@ -89,6 +161,13 @@ def planer_scan(azimuth_points=3, type='CO', wobble_time_azimuth=0.5, wobble_pol
         logging.info("Done Homing Elevation")
 
     def elv_mov_up(positions, azi_pos):
+        """
+        Moves to a list of positions. 
+
+        Args:
+            positions (list): list of postions
+            azi_pos (): _description_
+        """
         # Assuming starting from 0
         elev_axis.command_move(0, 0)
         for pos in positions:
@@ -118,18 +197,6 @@ def planer_scan(azimuth_points=3, type='CO', wobble_time_azimuth=0.5, wobble_pol
         azi_axis.command_move(int(position), 0)
         azi_axis.command_wait_for_stop(100)
         time.sleep(wobble_pol)
-
-    def take_sample(pos, azi_pos):
-        global progress
-        progress += 1
-        # print("data_points (take sample): " + str(data_points))
-        # logging.info("Progress: "+str(25*progress/data_points) + " %")
-        logging.info("Taking Sample...")
-        file_position = "ELV_" + \
-            str("{:.2f}".format(pos))+"_AZI_"+str("{:.2f}".format(azi_pos))
-        vna_interface.sweep_and_save(
-            project_name=project_name_global,
-            file_name=file_position)
 
     def time_estimate(azi_rotations):
         time_sum = 0
